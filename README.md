@@ -76,7 +76,7 @@ Run the disposable OpenSSH integration fixture (Docker required) with `pnpm test
 
 ## Reproducible and CI builds
 
-The simple local setup uses Homebrew's libssh package. CI additionally uses CMake, pkg-config, and OpenSSL to build the approved official libssh 0.12.x source archive after verifying its SHA-256 checksum.
+The simple local setup uses Homebrew's libssh package. CI additionally uses CMake, pkg-config, and OpenSSL to build the approved libssh 0.12.x source archive after verifying its SHA-256 checksum. If the primary libssh host is unreachable, CI falls back to Debian's byte-identical source archive; the same checksum is required.
 
 The lockfiles are committed. Do not enable the `vendored` feature of `libssh-rs`: it contains an old libssh snapshot. To reproduce the pinned native build locally, run `scripts/build-libssh.sh`; this advanced path requires CMake, pkg-config, and OpenSSL.
 

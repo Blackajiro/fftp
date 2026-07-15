@@ -10,8 +10,17 @@ source="$root/.native/libssh-$version"
 
 mkdir -p "$root/.native"
 if [ ! -f "$archive" ]; then
-  curl --fail --location --proto '=https' --tlsv1.2 \
-    "https://www.libssh.org/files/0.12/libssh-$version.tar.xz" --output "$archive"
+  temporary_archive="$archive.tmp"
+  download() {
+    curl --fail --location --proto '=https' --tlsv1.2 \
+      --connect-timeout 20 --max-time 60 --retry 2 --retry-all-errors --retry-delay 2 \
+      "$1" --output "$temporary_archive"
+  }
+  if ! download "https://www.libssh.org/files/0.12/libssh-$version.tar.xz"; then
+    rm -f "$temporary_archive"
+    download "https://deb.debian.org/debian/pool/main/libs/libssh/libssh_${version}.orig.tar.xz"
+  fi
+  mv "$temporary_archive" "$archive"
 fi
 printf '%s  %s\n' "$sha256" "$archive" | shasum -a 256 -c -
 
@@ -30,4 +39,3 @@ cmake -S "$source" -B "$source/build-fftp" \
 cmake --build "$source/build-fftp" --parallel
 cmake --install "$source/build-fftp"
 printf 'libssh %s installed in %s\n' "$version" "$prefix"
-

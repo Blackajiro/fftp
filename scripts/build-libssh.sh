@@ -35,7 +35,9 @@ cmake -S "$source" -B "$source/build-fftp" \
   -DWITH_EXAMPLES=OFF \
   -DUNIT_TESTING=OFF \
   -DWITH_GCRYPT=OFF \
-  -DWITH_MBEDTLS=OFF
+  -DWITH_MBEDTLS=OFF \
+  -DWITH_GSSAPI=OFF \
+  -DWITH_ZLIB=OFF
 cmake --build "$source/build-fftp" --parallel
 cmake --install "$source/build-fftp"
 printf 'libssh %s installed in %s\n' "$version" "$prefix"
